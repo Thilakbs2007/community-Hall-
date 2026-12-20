@@ -49,6 +49,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     },
   });
 
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(
+      res.status || 502,
+      'INVALID_API_RESPONSE',
+      'API returned a non-JSON response. Please check that the backend server or VITE_API_BASE_URL is configured correctly.'
+    );
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(

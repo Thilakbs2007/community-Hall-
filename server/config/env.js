@@ -25,5 +25,8 @@ export const env = {
   demoAuthSecret:
     process.env.DEMO_AUTH_SECRET?.trim() || 'civichall-academic-demo-secret-key-rotate-in-prod-2026',
   mode: hasSupabaseBackend ? 'supabase' : 'demo',
-  demoStorePath: path.join(ROOT_DIR, 'server', 'data', 'store.json'),
+  demoStorePath:
+    process.env.VERCEL === '1'
+      ? path.join('/tmp', 'civichall-store.json')
+      : path.join(ROOT_DIR, 'server', 'data', 'store.json'),
 };

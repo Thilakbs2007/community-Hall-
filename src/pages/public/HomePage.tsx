@@ -23,7 +23,8 @@ export function HomePage() {
   useEffect(() => {
     api
       .listHalls({ includeInactive: false })
-      .then((res) => setHalls(res.halls))
+      .then((res) => setHalls(Array.isArray(res?.halls) ? res.halls : []))
+      .catch(() => setHalls([]))
       .finally(() => setLoading(false));
   }, []);
 

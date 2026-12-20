@@ -25,7 +25,8 @@ export function BrowseHallsPage({
       setLoading(true);
       api
         .listHalls({ search, minCapacity: minCapacity || undefined, includeInactive: false })
-        .then((res) => setHalls(res.halls))
+        .then((res) => setHalls(Array.isArray(res?.halls) ? res.halls : []))
+        .catch(() => setHalls([]))
         .finally(() => setLoading(false));
     }, 180);
     return () => clearTimeout(timer);
