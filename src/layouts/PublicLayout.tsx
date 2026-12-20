@@ -25,17 +25,18 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-[#f4f6f9]">
       {mode === 'demo' && (
-        <div className="border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-900">
-          <span className="inline-flex items-center gap-1.5">
-            <Database className="h-3.5 w-3.5" />
-            <strong>Demo Mode Active:</strong> Running with persistent local sample data. Configure{' '}
-            <code className="rounded bg-amber-100 px-1 py-0.5 text-[11px]">.env</code> to connect Supabase PostgreSQL.
+        <div className="border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-center text-[11px] font-medium leading-snug text-amber-900 sm:text-xs">
+          <span className="inline-flex flex-wrap items-center justify-center gap-1">
+            <Database className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              <strong>Demo Mode:</strong> Using persistent local sample data.
+            </span>
           </span>
         </div>
       )}
 
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3.5 sm:h-16 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-white shadow-sm">
               <Building2 className="h-5 w-5" />

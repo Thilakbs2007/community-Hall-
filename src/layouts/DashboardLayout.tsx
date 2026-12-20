@@ -198,8 +198,8 @@ export function DashboardLayout() {
 
       {/* Main Content Shell */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200/80 bg-white px-3 sm:h-16 sm:px-6">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -208,6 +208,12 @@ export function DashboardLayout() {
             >
               <Menu className="h-5 w-5" />
             </button>
+            <Link to="/" className="flex items-center gap-2 lg:hidden">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-navy-900 text-white">
+                <Building2 className="h-4 w-4" />
+              </div>
+              <span className="text-sm font-bold tracking-tight text-navy-900">CivicHall</span>
+            </Link>
             <div className="hidden items-center gap-2 sm:flex">
               <Badge tone="blue">{roleLabel}</Badge>
               {mode === 'demo' && (
@@ -219,7 +225,7 @@ export function DashboardLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Notifications Popover */}
             <div className="relative">
               <button
@@ -242,7 +248,7 @@ export function DashboardLayout() {
               {notifOpen && (
                 <>
                   <div className="fixed inset-0 z-20" onClick={() => setNotifOpen(false)} />
-                  <div className="absolute right-0 z-30 mt-2 w-80 max-w-[90vw] rounded-xl border border-slate-200 bg-white shadow-xl">
+                  <div className="fixed left-3 right-3 top-16 z-30 rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
                     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                       <span className="text-sm font-semibold text-navy-900">Notifications</span>
                       {unreadCount > 0 && (
@@ -303,9 +309,69 @@ export function DashboardLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 pb-24 sm:p-6 lg:p-8 lg:pb-8">
           <Outlet />
         </main>
+
+        {/* Native-style Mobile Bottom Navigation Bar */}
+        <nav
+          aria-label="Mobile quick navigation"
+          className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe lg:hidden"
+        >
+          <div className="grid h-14 grid-cols-5 items-center">
+            {(user?.role === 'admin'
+              ? [
+                  { label: 'Home', to: '/admin', icon: LayoutDashboard, end: true },
+                  { label: 'Requests', to: '/admin/requests', icon: Inbox },
+                  { label: 'Halls', to: '/admin/halls', icon: Building2, end: true },
+                  { label: 'Nearby', to: '/admin/nearby', icon: MapPin },
+                  { label: 'Calendar', to: '/admin/calendar', icon: CalendarDays },
+                ]
+              : user?.role === 'maintenance'
+              ? [
+                  { label: 'Home', to: '/maintenance', icon: LayoutDashboard, end: true },
+                  { label: 'Tasks', to: '/maintenance/tasks', icon: Wrench },
+                  { label: 'Schedule', to: '/maintenance/schedule', icon: CalendarDays },
+                  { label: 'Portal', to: '/', icon: Globe, end: true },
+                ]
+              : [
+                  { label: 'Home', to: '/member', icon: LayoutDashboard, end: true },
+                  { label: 'Halls', to: '/member/halls', icon: Building2 },
+                  { label: 'Nearby', to: '/member/nearby', icon: MapPin },
+                  { label: 'Book', to: '/member/bookings/new', icon: PlusCircle },
+                  { label: 'Bookings', to: '/member/bookings', icon: ClipboardList, end: true },
+                ]
+            ).map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition-colors',
+                      isActive ? 'text-[#1d63b8]' : 'text-slate-500 hover:text-navy-900'
+                    )
+                  }
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                  <span className="truncate">{item.label}</span>
+                </NavLink>
+              );
+            })}
+            {user?.role === 'maintenance' && (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-slate-500"
+              >
+                <Menu className="h-4.5 w-4.5" />
+                <span>Menu</span>
+              </button>
+            )}
+          </div>
+        </nav>
       </div>
     </div>
   );

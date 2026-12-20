@@ -63,7 +63,7 @@ export function MemberOverviewPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Total Bookings" value={data.summary.totalBookings} icon={ClipboardList} tone="navy" />
         <StatCard label="Pending Requests" value={data.summary.pendingRequests} icon={Clock} tone="amber" />
         <StatCard label="Approved" value={data.summary.approvedBookings} icon={CheckCircle2} tone="green" />

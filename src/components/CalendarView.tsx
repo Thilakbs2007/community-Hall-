@@ -98,8 +98,8 @@ export function CalendarView({
           {loading ? (
             <PageLoader message="Loading schedule calendar..." />
           ) : (
-            <div className="overflow-x-auto">
-              <div className="min-w-[640px]">
+            <div className="touch-scroll-x">
+              <div className="min-w-[580px]">
                 <FullCalendar
                   plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                   initialView="dayGridMonth"
@@ -119,6 +119,9 @@ export function CalendarView({
                   selectable={Boolean(onSelectAvailableDate)}
                 />
               </div>
+              <p className="mt-2 text-center text-[11px] text-slate-400 sm:hidden">
+                Swipe left or right to view all days of the calendar
+              </p>
             </div>
           )}
           {onSelectAvailableDate && (

@@ -30,9 +30,26 @@
     @apply border-border;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-[#f4f6f9] text-slate-900 font-sans antialiased;
   }
+}
+
+/* Safe-area padding helper for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Smooth momentum touch scroll for horizontal containers */
+.touch-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Polished FullCalendar Styling matching CivicHall navy theme */
@@ -52,9 +69,40 @@
 }
 
 .fc .fc-toolbar-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #0f2942;
+}
+
+@media (min-width: 640px) {
+  .fc .fc-toolbar-title {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .fc .fc-header-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .fc .fc-toolbar-chunk {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fc .fc-toolbar-chunk:nth-child(2) {
+    justify-content: center;
+  }
+  .fc .fc-button {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.75rem;
+  }
+  .fc .fc-event {
+    font-size: 0.68rem;
+    padding: 1px 3px;
+  }
 }
 
 .fc .fc-button {

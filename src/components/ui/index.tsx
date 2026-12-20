@@ -210,12 +210,12 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
-        {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
+    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">{title}</h1>
+        {description && <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 [&>a]:flex-1 sm:[&>a]:flex-none [&>a>button]:w-full sm:[&>a>button]:w-auto">{actions}</div>}
     </div>
   );
 }
@@ -242,15 +242,15 @@ export function StatCard({
     slate: 'bg-slate-100 text-slate-700',
   };
   return (
-    <Card className="p-5 transition-shadow hover:shadow-card-hover">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-navy-900">{value}</p>
-          {sublabel && <p className="mt-1 text-xs text-slate-500">{sublabel}</p>}
+    <Card className="p-3.5 transition-shadow hover:shadow-card-hover sm:p-5">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">{label}</p>
+          <p className="mt-1.5 text-xl font-bold tracking-tight text-navy-900 sm:mt-2 sm:text-2xl">{value}</p>
+          {sublabel && <p className="mt-0.5 text-[11px] text-slate-500 sm:mt-1 sm:text-xs">{sublabel}</p>}
         </div>
-        <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', iconStyles[tone])}>
-          <Icon className="h-5 w-5" />
+        <div className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10', iconStyles[tone])}>
+          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
       </div>
     </Card>
@@ -277,29 +277,29 @@ export function Dialog({
 }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       <div className="fixed inset-0 bg-navy-950/45 backdrop-blur-[1px]" onClick={onClose} />
       <div
         className={cn(
-          'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl',
+          'relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-xl',
           maxWidth
         )}
       >
-        <div className="flex items-start justify-between border-b border-slate-100 px-5 py-4">
-          <div>
-            <h2 className="text-base font-bold text-navy-900">{title}</h2>
-            {description && <p className="mt-0.5 text-xs text-slate-500">{description}</p>}
+        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-slate-100 bg-white px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="min-w-0 pr-3">
+            <h2 className="text-base font-bold text-navy-900 truncate">{title}</h2>
+            {description && <p className="mt-0.5 text-xs text-slate-500 line-clamp-2">{description}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="shrink-0 rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-4 pb-6 sm:p-5">{children}</div>
       </div>
     </div>
   );

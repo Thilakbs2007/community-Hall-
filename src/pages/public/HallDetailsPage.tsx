@@ -105,18 +105,18 @@ export function HallDetailsPage({ embedded = false }: { embedded?: boolean }) {
         Back to Community Halls
       </Link>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
         {/* Main Hall Info */}
-        <div className="space-y-6 lg:col-span-8">
+        <div className="space-y-5 lg:col-span-8 lg:space-y-6">
           <Card className="overflow-hidden">
-            <div className="relative aspect-[16/9] w-full bg-slate-100">
+            <div className="relative aspect-[16/10] w-full bg-slate-100 sm:aspect-[16/9]">
               <img src={hall.image_url} alt={hall.name} className="h-full w-full object-cover" />
-              <div className="absolute left-4 top-4 flex gap-2">
+              <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
                 <StatusBadge status={hall.availability_status} />
                 {hall.is_sample && <Badge tone="navy">Sample Venue</Badge>}
               </div>
             </div>
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h1 className="text-2xl font-bold tracking-tight text-navy-900">{hall.name}</h1>

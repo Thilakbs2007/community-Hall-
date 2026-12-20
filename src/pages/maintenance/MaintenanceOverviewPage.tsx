@@ -47,7 +47,7 @@ export function MaintenanceOverviewPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Assigned Tasks" value={data.summary.assignedTotal} icon={Wrench} tone="navy" />
         <StatCard label="In Progress" value={data.summary.inProgress} icon={Clock} tone="amber" />
         <StatCard label="High / Urgent" value={data.summary.urgentCount} icon={AlertTriangle} tone="red" />

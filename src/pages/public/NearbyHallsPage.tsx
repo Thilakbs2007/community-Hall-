@@ -66,6 +66,7 @@ export function NearbyHallsPage({ embedded = false }: { embedded?: boolean }) {
   const [importingId, setImportingId] = useState<string | null>(null);
   const [bulkImporting, setBulkImporting] = useState(false);
   const [mapPreviewPlace, setMapPreviewPlace] = useState<NearbyPlace | null>(null);
+  const [mobileView, setMobileView] = useState<'list' | 'map'>('list');
 
   useEffect(() => {
     api.placesStatus().then(setProviderInfo).catch(() => {});
@@ -307,15 +308,37 @@ export function NearbyHallsPage({ embedded = false }: { embedded?: boolean }) {
         </div>
       )}
 
+      {/* Mobile List / Map View Switcher */}
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-card lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView('list')}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mobileView === 'list' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          List ({places.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView('map')}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mobileView === 'map' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          Map View
+        </button>
+      </div>
+
       {/* Split Interactive Map & Live Venues List */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+        <div className={`${mobileView === 'map' ? 'block' : 'hidden'} lg:col-span-6 lg:block`}>
           <div className="sticky top-20 space-y-2">
             <LocationMap
               center={center}
               radiusMeters={radiusKm * 1000}
               selectedId={selectedId}
-              heightClass="h-[460px] lg:h-[620px]"
+              heightClass="h-[420px] sm:h-[480px] lg:h-[620px]"
               onSelectMarker={(id) => setSelectedId(id)}
               markers={places.map((p) => ({
                 id: p.external_id,
@@ -330,23 +353,23 @@ export function NearbyHallsPage({ embedded = false }: { embedded?: boolean }) {
               }))}
             />
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
-              <span className="flex items-center gap-4">
+              <span className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#1d63b8]" /> Your Location
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#1d63b8]" /> You
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-navy-900" /> Discovered Venue
+                  <span className="h-2.5 w-2.5 rounded-full bg-navy-900" /> Venue
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Imported &amp; Bookable
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Bookable
                 </span>
               </span>
-              <span>{places.length} real place(s) found</span>
+              <span>{places.length} found</span>
             </div>
           </div>
         </div>
 
-        <div className="space-y-3 lg:col-span-6">
+        <div className={`space-y-3 ${mobileView === 'list' ? 'block' : 'hidden'} lg:col-span-6 lg:block`}>
           {loading ? (
             <Card>
               <CardContent className="flex min-h-[260px] flex-col items-center justify-center gap-3 text-slate-500">

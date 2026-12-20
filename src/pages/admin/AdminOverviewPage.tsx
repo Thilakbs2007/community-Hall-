@@ -77,7 +77,7 @@ export function AdminOverviewPage() {
       />
 
       {/* 6 Required Summary Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Total Halls" value={data.summary.totalHalls} icon={Building2} tone="navy" />
         <StatCard label="Total Bookings" value={data.summary.totalBookings} icon={ClipboardList} tone="blue" />
         <StatCard label="Pending Requests" value={data.summary.pendingRequests} icon={Clock} tone="amber" />
@@ -92,8 +92,8 @@ export function AdminOverviewPage() {
           <CardHeader>
             <CardTitle>Monthly Booking Statistics</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-72 w-full">
+          <CardContent className="p-3 sm:p-5">
+            <div className="h-60 w-full sm:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.monthlyBookings} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -116,8 +116,8 @@ export function AdminOverviewPage() {
           <CardHeader>
             <CardTitle>Booking Status Distribution</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-72 w-full">
+          <CardContent className="p-3 sm:p-5">
+            <div className="h-60 w-full sm:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie

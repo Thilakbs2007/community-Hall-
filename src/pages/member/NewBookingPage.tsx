@@ -308,14 +308,15 @@ export function NewBookingPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                <Button type="button" variant="outline" onClick={() => navigate('/member/bookings')}>
+              <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+                <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => navigate('/member/bookings')}>
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   variant="primary"
                   size="lg"
+                  className="w-full sm:w-auto"
                   loading={isSubmitting}
                   disabled={availability !== null && !availability.available}
                 >
