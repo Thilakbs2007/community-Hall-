@@ -34,6 +34,15 @@ export function PublicLayout() {
           </span>
         </div>
       )}
+      {mode === 'offline' && (
+        <div className="border-b border-red-200 bg-red-50 px-3 py-1.5 text-center text-[11px] font-medium leading-snug text-red-900 sm:text-xs">
+          <span>
+            <strong>API Not Connected:</strong> Backend server is unreachable. Deploy{' '}
+            <code className="rounded bg-red-100 px-1 py-0.5 text-[10px]">server/index.js</code> and set{' '}
+            <code className="rounded bg-red-100 px-1 py-0.5 text-[10px]">VITE_API_BASE_URL</code>.
+          </span>
+        </div>
+      )}
 
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3.5 sm:h-16 sm:px-6 lg:px-8">

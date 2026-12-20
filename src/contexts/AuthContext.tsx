@@ -5,7 +5,7 @@ import type { DemoAccount, UserProfile } from '@/types';
 interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
-  mode: 'supabase' | 'demo';
+  mode: 'supabase' | 'demo' | 'offline' | 'loading';
   demoAccounts: DemoAccount[];
   login: (email: string, password: string) => Promise<UserProfile>;
   register: (payload: { full_name: string; email: string; phone?: string; password: string }) => Promise<UserProfile>;
@@ -18,7 +18,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [mode, setMode] = useState<'supabase' | 'demo'>('demo');
+  const [mode, setMode] = useState<'supabase' | 'demo' | 'offline' | 'loading'>('loading');
   const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>([]);
 
   const bootstrap = useCallback(async () => {
@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setMode(status.mode);
       setDemoAccounts(status.demoAccounts || []);
     } catch {
-      // Keep default state if API is momentarily unreachable
+      setMode('offline');
     }
 
     const token = getStoredToken();
