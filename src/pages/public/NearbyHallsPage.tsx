@@ -338,6 +338,7 @@ export function NearbyHallsPage({ embedded = false }: { embedded?: boolean }) {
               center={center}
               radiusMeters={radiusKm * 1000}
               selectedId={selectedId}
+              visible={mobileView === 'map'}
               heightClass="h-[420px] sm:h-[480px] lg:h-[620px]"
               onSelectMarker={(id) => setSelectedId(id)}
               markers={places.map((p) => ({

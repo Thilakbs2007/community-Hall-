@@ -60,20 +60,30 @@ export async function searchNearbyHalls(req, res) {
   const radiusMeters = Math.min(Math.max(radiusKm * 1000, 1000), 50000);
   const result = await placesService.searchNearby({ lat, lng, radiusMeters, keyword, category });
 
-  // Annotate which venues are already imported into CivicHall so UI shows "Book Now" vs "Import"
-  const existingHalls = await db.listHalls({ includeInactive: true });
+  // Annotate which venues are already imported into CivicHall so UI shows "Book Now" vs "Import".
+  // Do NOT fail live nearby search if the DB table isn't migrated yet!
   const byPlaceId = new Map();
-  existingHalls.forEach((h) => {
-    if (h.google_place_id) byPlaceId.set(h.google_place_id, h.id);
-    byPlaceId.set(`name:${h.name.toLowerCase()}`, h.id);
-  });
+  let dbWarning = null;
+  try {
+    const existingHalls = await db.listHalls({ includeInactive: true });
+    existingHalls.forEach((h) => {
+      if (h.google_place_id) byPlaceId.set(h.google_place_id, h.id);
+      byPlaceId.set(`name:${h.name.toLowerCase()}`, h.id);
+    });
+  } catch (err) {
+    dbWarning = err?.message || 'Database unavailable for import status check.';
+  }
 
   const enriched = result.places.map((p) => ({
     ...p,
     imported_hall_id: byPlaceId.get(p.google_place_id) || byPlaceId.get(`name:${p.name.toLowerCase()}`) || null,
   }));
 
-  res.json({ ...result, places: enriched });
+  res.json({
+    ...result,
+    places: enriched,
+    ...(dbWarning ? { db_warning: dbWarning } : {}),
+  });
 }
 
 export async function proxyPlacePhoto(req, res) {

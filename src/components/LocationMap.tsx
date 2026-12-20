@@ -44,6 +44,7 @@ export function LocationMap({
   radiusMeters,
   showUserMarker = true,
   heightClass = 'h-[460px]',
+  visible = true,
   onSelectMarker,
 }: {
   center: { lat: number; lng: number };
@@ -52,6 +53,7 @@ export function LocationMap({
   radiusMeters?: number;
   showUserMarker?: boolean;
   heightClass?: string;
+  visible?: boolean;
   onSelectMarker?: (id: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -77,12 +79,38 @@ export function LocationMap({
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
+    // Auto-fix Leaflet grey tiles whenever container resizes or switches from hidden tab -> visible
+    const observer = new ResizeObserver(() => {
+      if (containerRef.current && containerRef.current.offsetWidth > 0) {
+        map.invalidateSize({ animate: false });
+      }
+    });
+    observer.observe(containerRef.current);
+
     return () => {
+      observer.disconnect();
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
     };
   }, []);
+
+  // Re-measure & re-fit bounds when becoming visible (e.g. mobile Map tab toggle)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !visible) return;
+    const t = window.setTimeout(() => {
+      map.invalidateSize({ animate: false });
+      const bounds: L.LatLngExpression[] = [[center.lat, center.lng]];
+      markers.forEach((m) => bounds.push([m.lat, m.lng]));
+      if (markers.length > 0) {
+        map.fitBounds(L.latLngBounds(bounds), { padding: [44, 44], maxZoom: 15 });
+      } else {
+        map.setView([center.lat, center.lng], 13);
+      }
+    }, 80);
+    return () => window.clearTimeout(t);
+  }, [visible]);
 
   // Update center, radius circle, and markers
   useEffect(() => {
